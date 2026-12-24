@@ -157,12 +157,12 @@ ready=0
 for _ in $(seq 1 20); do
   if systemctl is-active --quiet "$SERVICE_NAME"; then
     if command -v curl >/dev/null 2>&1; then
-      if curl -fsS --max-time 2 -o /dev/null "http://127.0.0.1:${PORT}/"; then
+      if curl -fs --max-time 2 -o /dev/null "http://127.0.0.1:${PORT}/" 2>/dev/null; then
         ready=1
         break
       fi
     elif command -v wget >/dev/null 2>&1; then
-      if wget -q -T 2 -O /dev/null "http://127.0.0.1:${PORT}/"; then
+      if wget -q -T 2 -O /dev/null "http://127.0.0.1:${PORT}/" 2>/dev/null; then
         ready=1
         break
       fi
@@ -182,6 +182,7 @@ if [ "$ready" -ne 1 ]; then
 fi
 
 echo
+echo "服务已启动，本机自检通过：http://127.0.0.1:${PORT}/"
 echo "Yunyu 安装完成，已设置为开机自启。"
 echo "  监听地址：0.0.0.0:${PORT}"
 echo "  本机访问：http://127.0.0.1:${PORT}/"
