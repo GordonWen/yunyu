@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="登录云屿，使用博客与网盘功能。">
+  <title>登录 · 云屿</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="云屿首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M10.6 17.4a4.1 4.1 0 0 1 .5-8.1 5.7 5.7 0 0 1 10.8 1.5 3.3 3.3 0 0 1-.3 6.6Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M8.2 22.6c1.7 0 2.5-1.2 4.2-1.2s2.5 1.2 4.2 1.2 2.5-1.2 4.2-1.2 2.5 1.2 4.2 1.2" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">云屿</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="打开导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-panel" id="navPanel">
+        <nav class="nav-links" aria-label="主导航">
+          <a href="index.html" data-nav="home">首页</a>
+          <a href="blog.html" data-nav="blog">博客</a>
+          <a href="drive.html" data-nav="drive">网盘</a>
+        </nav>
+        <div class="nav-actions" id="navActions"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main">
+    <div class="container">
+      <div class="auth-shell">
+        <section class="auth-visual" aria-label="云屿空间介绍">
+          <div class="auth-visual-inner">
+            <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>YUNYU SPACE</span>
+            <h1>回到你的<br>数字小岛。</h1>
+            <p class="auth-visual-lead">文章、文件与那些不想忘记的念头，都在这里安静地等你。</p>
+            <ul class="auth-points">
+              <li>
+                <span class="auth-point-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3Z"/></svg>
+                </span>
+                <span><strong>六篇近期文章</strong><small>关于设计、效率与日常的思考</small></span>
+              </li>
+              <li>
+                <span class="auth-point-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a4 4 0 0 1-.8-7.9A5.5 5.5 0 0 1 17 9.5a4.8 4.8 0 0 1 .5 9.5Z"/></svg>
+                </span>
+                <span><strong>2 GB 云空间</strong><small>新建文件夹、上传、搜索与重命名</small></span>
+              </li>
+              <li>
+                <span class="auth-point-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span><strong>专属的个人空间</strong><small>文章与文件，一处收好</small></span>
+              </li>
+            </ul>
+            <div class="auth-visual-foot">YUNYU · A QUIET PLACE FOR IDEAS</div>
+          </div>
+          <span class="auth-orbit auth-orbit-one" aria-hidden="true"></span>
+          <span class="auth-orbit auth-orbit-two" aria-hidden="true"></span>
+          <span class="auth-spark auth-spark-one" aria-hidden="true"></span>
+          <span class="auth-spark auth-spark-two" aria-hidden="true"></span>
+        </section>
+
+        <section class="auth-card" id="authCard" aria-labelledby="loginHeading">
+          <div class="auth-card-head">
+            <span class="eyebrow">欢迎回来</span>
+            <h2 id="loginHeading">登录云屿</h2>
+            <p>登录后即可使用博客与网盘的全部功能。</p>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="email">邮箱</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+                <input id="email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="name@example.com" aria-describedby="emailError">
+              </div>
+              <p class="field-error" id="emailError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="password">密码</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                </span>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="至少 6 位密码" aria-describedby="passwordError">
+                <button type="button" class="password-toggle" id="togglePassword" aria-label="显示密码" aria-pressed="false">显示</button>
+              </div>
+              <p class="field-error" id="passwordError" aria-live="polite"></p>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginSubmit">
+              登录
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer-compact">
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> 云屿 Yunyu</span>
+      <span><a href="index.html">返回首页</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>
